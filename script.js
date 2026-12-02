@@ -245,6 +245,9 @@ function setupAutocomplete(inputId, listId, stateKey) {
 
     state[stateKey] = null;
 
+    $("results").hidden = true;
+    clearDisplayedRoute();
+
     const query = input.value.trim();
 
     if (query.length < 3) {
@@ -437,6 +440,53 @@ function fitRoute() {
 
 }
 
+// REMOVE THE PREVIOUS ROUTE AND MAP MARKERS
+function clearDisplayedRoute() {
+
+  if (!state.map) return;
+
+  if (state.routeLayer) {
+    state.map.removeLayer(state.routeLayer);
+    state.routeLayer = null;
+  }
+
+  state.markers.forEach(marker => {
+    state.map.removeLayer(marker);
+  });
+
+  state.markers = [];
+  state.map.setView([12.5, 122.5], 5);
+
+}
+
+// CLEAR THE CURRENT TRIP
+function clearTrip() {
+
+  clearTimeout(state.searchTimers.origin);
+  clearTimeout(state.searchTimers.destination);
+
+  $("origin-input").value = "";
+  $("destination-input").value = "";
+
+  state.origin = null;
+  state.destination = null;
+
+  ["origin-suggestions", "destination-suggestions"].forEach(id => {
+    const list = $(id);
+    list.classList.remove("open");
+    list.innerHTML = "";
+  });
+
+  $("results").hidden = true;
+
+  clearDisplayedRoute();
+
+  setStatus("Trip cleared! Enter a new starting location and destination.");
+
+  $("origin-input").focus();
+
+}
+
 // GET DRIVING ROUTE
 async function getRoute(origin, destination) {
 
@@ -544,7 +594,7 @@ async function getSunTimes(place) {
 
 }
 
-// FORMAT SUNSET TIME
+// FORMAT SUNSET TIME IN PHILIPPINE TIME
 function formatTime(value) {
 
   if (!value) return "Unavailable";
@@ -552,7 +602,7 @@ function formatTime(value) {
   return new Intl.DateTimeFormat("en-PH", {
     hour: "numeric",
     minute: "2-digit",
-    timeZone: "UTC",
+    timeZone: "Asia/Manila",
     timeZoneName: "short"
   }).format(new Date(value));
 
@@ -567,9 +617,8 @@ function showSunTimes(times, cloudCover) {
   $("sunset-output").textContent =
     formatTime(times.sunset);
 
-  const minutes = Math.round(
-    new Date(times.day_length * 1000).getTime() / 60000
-  );
+  // DAY LENGTH IS PROVIDED IN SECONDS
+  const minutes = Math.round(times.day_length / 60);
 
   $("daylight-output").textContent =
     `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
@@ -678,7 +727,7 @@ async function calculateTrip(event) {
     // ROUTE DISTANCE IN KILOMETERS
     const distanceKm = route.distance / 1000;
 
-    // SHOW RESULTS FIRST SO THE MAP HAS A VISIBLE CONTAINER
+    // SHOW RESULTS
     $("results").hidden = false;
 
     $("result-title").textContent =
@@ -833,6 +882,12 @@ $("use-location").addEventListener(
   useMyLocation
 );
 
+// CLEAR TRIP BUTTON
+$("clear-trip").addEventListener(
+  "click",
+  clearTrip
+);
+
 // START WEBSITE
 renderDestinations();
 
@@ -847,3 +902,4 @@ setupAutocomplete(
   "destination-suggestions",
   "destination"
 );
+

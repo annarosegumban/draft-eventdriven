@@ -1,8 +1,6 @@
 # Sunset Locator: Point-to-Point Gas Consumption Calculator
-
-Sunset Locator is a web-based application that helps users plan a journey while exploring sunset destinations. Users can enter their starting location and destination, select a vehicle, and view travel information such as route distance, sunrise and sunset times, daylight duration, sunset score, and estimated fuel expenses.
-
-The application provides an interactive map and a simple interface to make travel planning easier and more convenient.
+ - Sunset Locator is a web-based application that helps users plan a journey while exploring sunset destinations. Users can enter their starting location and destination, select a vehicle, and view travel information such as route distance, sunrise and sunset times, daylight duration, sunset score, and estimated fuel expenses.
+ - The application provides an interactive map and a simple interface to make travel planning easier and more convenient.
 
 ## Project Objectives
 

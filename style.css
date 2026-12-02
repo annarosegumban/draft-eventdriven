@@ -40,6 +40,7 @@ body {
   place-items: center;
   width: 65px;
   height: 65px;
+  flex-shrink: 0;
   border-radius: 20px;
   background: linear-gradient(135deg, #ffe1a1, #f59e0b);
   font-size: 38px;
@@ -164,6 +165,19 @@ button {
   color: white;
   background: #263954;
   border: 1px solid var(--border);
+}
+
+/* CLEAR TRIP BUTTON */
+
+#clear-trip {
+  color: white;
+  background: #263954;
+  border: 1px solid var(--border);
+}
+
+#clear-trip:hover {
+  background: #344b69;
+  border-color: var(--gold);
 }
 
 button:hover {
@@ -473,3 +487,4 @@ footer {
     text-align: left;
   }
 }
+
