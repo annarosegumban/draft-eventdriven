@@ -1,241 +1,359 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> Sun Chaser - Sunset Route Planner</title>
+  <meta name="description" content="Plan a sunset trip, view a driving route, and estimate gasoline costs.">
 
-  <link rel="stylesheet" href="styles.css">
+  <title>Sun Chaser | Sunset Route Planner</title>
 
-  <link rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<main class="container">
+  <main class="container">
 
-  <header class="hero">
-    <div class="sun-icon">☀️</div>
-    <div>
-      <p class="eyebrow">YOUR SUNSET ADVENTURE STARTS HERE</p>
-      <h1> Sun Chaser</h1>
-      <p>Find beautiful sunset destinations and calculate your travel expenses.</p>
-    </div>
-  </header>
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="sun-icon" aria-hidden="true">🌞</div>
 
-  <!-- TRIP PLANNER -->
-
-  <section class="panel">
-
-    <h2>Plan Your Journey</h2>
-    <p class="muted">Enter your starting point and choose where you want to go.</p>
-
-    <form id="trip-form">
-
-      <div class="form-grid">
-
-        <div class="field autocomplete-wrap">
-          <label for="origin-input">Starting Location</label>
-          <input
-            type="text"
-            id="origin-input"
-            placeholder="Enter your exact starting address"
-            autocomplete="off"
-            required>
-          <div id="origin-suggestions" class="suggestions"></div>
-        </div>
-
-        <div class="field autocomplete-wrap">
-          <label for="destination-input">Destination</label>
-          <input
-            type="text"
-            id="destination-input"
-            placeholder="Search your destination"
-            autocomplete="off"
-            required>
-          <div id="destination-suggestions" class="suggestions"></div>
-        </div>
-
-        <div class="field">
-          <label for="vehicle-select">Select Your Vehicle</label>
-          <select id="vehicle-select" required>
-            <option value="42">Yamaha Sniper 155 Motorcycle (42 km/L)</option>
-            <option value="12">Four-Wheel Sedan Car (12 km/L)</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="gas-price">Current Gasoline Price (₱ per Liter)</label>
-          <input
-            type="number"
-            id="gas-price"
-            min="0.01"
-            step="0.01"
-            placeholder="Enter gasoline price"
-            value="62.50"
-            required>
-        </div>
-
-        <div class="field">
-          <label for="cloud-slider">Expected Cloud Cover</label>
-          <input
-            type="range"
-            id="cloud-slider"
-            min="0"
-            max="100"
-            value="35">
-          <strong id="cloud-value">35%</strong>
-        </div>
-
+      <div>
+        <div class="eyebrow">YOUR SUNSET ADVENTURE STARTS HERE</div>
+        <h1>Sun Chaser</h1>
+        <p>Find beautiful sunset destinations and calculate your travel expenses.</p>
       </div>
+    </header>
 
-      <div class="form-actions">
 
-        <button type="submit" id="calculate-button" class="primary-button">
-          ☀ Calculate My Journey
-        </button>
+    <!-- PLAN YOUR JOURNEY -->
+    <section class="panel" aria-labelledby="planner-heading">
 
-        <button type="button" id="use-location" class="secondary-button">
-          📍 Use My Current Location
-        </button>
-
-      </div>
-
-      <p id="status-message" class="status-message" role="status"></p>
-
-    </form>
-
-  </section>
-
-  <!-- SUGGESTED DESTINATIONS -->
-
-  <section class="panel">
-
-    <p class="eyebrow">DISCOVER BEAUTIFUL PLACES</p>
-    <h2>Suggested Sunset Destinations 🌅</h2>
-    <p class="muted">
-      Choose a recommended destination or search for any place you like.
-    </p>
-
-    <div id="destination-grid" class="destination-grid"></div>
-
-  </section>
-
-  <!-- RESULTS -->
-
-  <section id="results" hidden>
-
-    <div class="panel">
-
-      <p class="eyebrow">YOUR TRAVEL RESULTS</p>
-      <h2 id="result-title">Your Journey</h2>
-      <p id="result-subtitle" class="muted"></p>
-
-      <div class="stats-grid">
-
-        <div class="stat-card">
-          <span>🌅 Sunrise</span>
-          <strong id="sunrise-output">--</strong>
-        </div>
-
-        <div class="stat-card">
-          <span>🌇 Sunset</span>
-          <strong id="sunset-output">--</strong>
-        </div>
-
-        <div class="stat-card">
-          <span>☀ Daylight</span>
-          <strong id="daylight-output">--</strong>
-        </div>
-
-      </div>
-
-      <div class="score-card">
-        <span>Estimated Sunset Score</span>
-        <strong id="sunset-score">--</strong>
-        <span id="sky-verdict"></span>
-      </div>
-
-    </div>
-
-    <!-- ROUTE MAP -->
-
-    <div class="panel map-panel">
-
-      <div class="map-heading">
-        <div>
-          <p class="eyebrow">YOUR DRIVING DIRECTIONS</p>
-          <h2>Point-to-Point Route Map</h2>
-        </div>
-
-        <div class="map-controls">
-          <button type="button" id="zoom-in">+</button>
-          <button type="button" id="zoom-out">−</button>
-          <button type="button" id="fit-route">Fit Route</button>
-        </div>
-      </div>
-
-      <div id="route-map"></div>
+      <h2 id="planner-heading">Plan Your Journey</h2>
 
       <p class="muted">
-        Zoom in, zoom out, and drag the map to explore your route.
+        Enter your starting point and choose where you want to go.
       </p>
 
-    </div>
+      <form id="trip-form">
 
-    <!-- GASOLINE COMPUTATION -->
+        <div class="form-grid">
 
-    <div class="panel">
+          <!-- STARTING LOCATION -->
+          <div class="field">
+            <label for="origin-input">Starting Location</label>
 
-      <p class="eyebrow">AUTOMATIC FUEL CALCULATION</p>
-      <h2>Gasoline Computation ⛽</h2>
+            <input
+              id="origin-input"
+              type="text"
+              placeholder="Enter your exact starting address"
+              autocomplete="off"
+              required
+            >
 
-      <div class="fuel-results">
+            <div id="origin-suggestions" class="suggestions"></div>
+          </div>
 
-        <div class="fuel-item">
-          <span>🛣 Total Travel Distance</span>
-          <strong id="distance-output">-- km</strong>
+
+          <!-- DESTINATION -->
+          <div class="field">
+            <label for="destination-input">Destination</label>
+
+            <input
+              id="destination-input"
+              type="text"
+              placeholder="Search your destination"
+              autocomplete="off"
+              required
+            >
+
+            <div id="destination-suggestions" class="suggestions"></div>
+          </div>
+
+
+          <!-- VEHICLE -->
+          <div class="field">
+            <label for="vehicle-select">Select Your Vehicle</label>
+
+            <select id="vehicle-select">
+              <option value="42">
+                Yamaha Sniper 155 Motorcycle (42 km/L)
+              </option>
+
+              <option value="12">
+                Four-Wheel Sedan Car (12 km/L)
+              </option>
+            </select>
+          </div>
+
+
+          <!-- GASOLINE PRICE -->
+          <div class="field">
+            <label for="gas-price">
+              Current Gasoline Price (₱ per Liter)
+            </label>
+
+            <input
+              id="gas-price"
+              type="number"
+              min="0.01"
+              step="0.01"
+              value="62.50"
+              required
+            >
+          </div>
+
+
+          <!-- CLOUD COVER -->
+          <div class="field">
+            <label for="cloud-slider">Expected Cloud Cover</label>
+
+            <input
+              id="cloud-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="35"
+            >
+
+            <span id="cloud-value">35%</span>
+          </div>
+
         </div>
 
-        <div class="fuel-item">
-          <span>🏍 Selected Vehicle</span>
-          <strong id="vehicle-output">--</strong>
+
+        <!-- FORM BUTTONS -->
+        <div class="form-actions">
+
+          <button
+            id="calculate-button"
+            class="primary-button"
+            type="submit"
+          >
+            ☀ Calculate My Journey
+          </button>
+
+          <button
+            id="use-location"
+            class="secondary-button"
+            type="button"
+          >
+            📍 Use My Current Location
+          </button>
+
+          <!-- NEW CLEAR TRIP BUTTON -->
+          <button
+            id="clear-trip"
+            class="secondary-button"
+            type="button"
+          >
+            🗑️ Clear Trip
+          </button>
+
         </div>
 
-        <div class="fuel-item">
-          <span>⛽ Estimated Gasoline Used</span>
-          <strong id="liters-output">-- liters</strong>
+        <p
+          id="status-message"
+          class="status-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- SUGGESTED DESTINATIONS -->
+    <section class="panel" aria-labelledby="destinations-heading">
+
+      <div class="eyebrow">DISCOVER BEAUTIFUL PLACES</div>
+
+      <h2 id="destinations-heading">
+        Suggested Sunset Destinations 🌅
+      </h2>
+
+      <p class="muted">
+        Choose a recommended destination or search for any place you like.
+      </p>
+
+      <div
+        id="destination-grid"
+        class="destination-grid"
+      ></div>
+
+    </section>
+
+
+    <!-- TRAVEL RESULTS -->
+    <section id="results" hidden>
+
+      <section class="panel" aria-labelledby="result-title">
+
+        <div class="eyebrow">YOUR TRAVEL RESULTS</div>
+
+        <h2 id="result-title">Your Sunset Destination</h2>
+
+        <p id="result-subtitle" class="muted"></p>
+
+
+        <!-- SUNRISE, SUNSET AND DAYLIGHT -->
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <span>🌅 Sunrise</span>
+            <strong id="sunrise-output">--</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>🌇 Sunset</span>
+            <strong id="sunset-output">--</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>☀ Daylight</span>
+            <strong id="daylight-output">--</strong>
+          </div>
+
         </div>
 
-        <div class="fuel-item">
-          <span>💵 Gasoline Price Per Liter</span>
-          <strong id="price-output">--</strong>
+
+        <!-- SUNSET SCORE -->
+        <div class="score-card">
+
+          <span>Estimated Sunset Score</span>
+
+          <strong id="sunset-score">--</strong>
+
+          <span id="sky-verdict">
+            Cloud-cover estimate
+          </span>
+
         </div>
 
-        <div class="fuel-item total-cost">
-          <span>💰 Estimated Total Gasoline Cost</span>
-          <strong id="cost-output">--</strong>
+      </section>
+
+
+      <!-- ROUTE MAP -->
+      <section class="panel map-panel">
+
+        <div class="map-heading">
+
+          <div>
+            <div class="eyebrow">YOUR DRIVING DIRECTIONS</div>
+
+            <h2>Point-to-Point Route Map</h2>
+          </div>
+
+
+          <!-- MAP CONTROLS -->
+          <div class="map-controls">
+
+            <button
+              id="zoom-in"
+              type="button"
+              aria-label="Zoom in"
+            >
+              +
+            </button>
+
+            <button
+              id="zoom-out"
+              type="button"
+              aria-label="Zoom out"
+            >
+              −
+            </button>
+
+            <button
+              id="fit-route"
+              type="button"
+              aria-label="Fit route"
+            >
+              Fit Route
+            </button>
+
+          </div>
+
         </div>
 
-      </div>
 
-      <p class="muted" id="route-warning"></p>
+        <!-- INTERACTIVE MAP -->
+        <div
+          id="route-map"
+          aria-label="Map showing your driving route"
+        ></div>
 
-    </div>
+        <p class="muted">
+          Zoom in, zoom out, and drag the map to explore your route.
+        </p>
 
-  </section>
+      </section>
 
-  <footer>
-    <p>☀️ Sun Chaser | Explore. Travel. Chase the Sunset.</p>
-    <small>Map data © OpenStreetMap contributors. Routing by OSRM.</small>
-  </footer>
 
-</main>
+      <!-- GASOLINE COMPUTATION -->
+      <section class="panel">
+
+        <div class="eyebrow">AUTOMATIC FUEL CALCULATION</div>
+
+        <h2>Gasoline Computation ⛽</h2>
+
+
+        <div class="fuel-results">
+
+          <div class="fuel-item">
+            <span>🛣️ Total Travel Distance</span>
+            <strong id="distance-output">--</strong>
+          </div>
+
+          <div class="fuel-item">
+            <span>🏍️ Selected Vehicle</span>
+            <strong id="vehicle-output">--</strong>
+          </div>
+
+          <div class="fuel-item">
+            <span>⛽ Estimated Gasoline Used</span>
+            <strong id="liters-output">--</strong>
+          </div>
+
+          <div class="fuel-item">
+            <span>💵 Gasoline Price Per Liter</span>
+            <strong id="price-output">--</strong>
+          </div>
+
+          <div class="fuel-item total-cost">
+            <span>💰 Estimated Total Gasoline Cost</span>
+            <strong id="cost-output">--</strong>
+          </div>
+
+        </div>
+
+
+        <p id="route-warning" class="muted"></p>
+
+      </section>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+      🌞 Sun Chaser | Explore. Travel. Chase the Sunset.
+
+      <p>
+        Map data © OpenStreetMap contributors. Routing by OSRM.
+      </p>
+    </footer>
+
+  </main>
 
 </body>
 </html>
+        
